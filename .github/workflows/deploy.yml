@@ -15,11 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Unpack game source
+      - name: Unpack and restore game source paths
         run: |
           cat game-source.zip.part* > /tmp/game-source.zip
           mkdir game
           unzip -q /tmp/game-source.zip -d game
+          mv game/c game/src
+          mv game/blic game/public
+          mv game/dex.html game/index.html
+          mv game/ckage.json game/package.json
+          mv game/ckage-lock.json game/package-lock.json
+          mv game/config.json game/tsconfig.json
+          mv game/te.config.ts game/vite.config.ts
       - uses: actions/setup-node@v7
         with:
           node-version: 22
